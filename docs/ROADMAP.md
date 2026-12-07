@@ -69,7 +69,7 @@ Check contrast (WCAG AA) before locking these in.
 
 **Learn first:** what the App Router is, Server vs Client Components, the `app/` folder conventions.
 
-**Done when:** `npm run dev` shows the default page and the repo is on GitHub.
+**Done when:** `pnpm dev` shows the default page and the repo is on GitHub.
 
 ## Phase 1 — Frontend with mock data
 

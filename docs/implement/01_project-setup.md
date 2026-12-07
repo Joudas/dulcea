@@ -39,18 +39,18 @@ npm install -D prettier prettier-plugin-tailwindcss
 
 **Decisions taken in this task:**
 
-| Topic              | Decision                                                                    | Why                                                                             |
-| ------------------ | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Package manager    | npm                                                                         | Already installed (Node 24); one less tool to learn                             |
-| `src/` directory   | Yes                                                                         | Separates app code from config files; fits the `features/` structure            |
-| Linter             | ESLint (explicit `--eslint`)                                                | It is no longer the default; it is the most common in job offers                |
-| React Compiler     | Off                                                                         | Learn manual memoization concepts first; enable later if needed                 |
-| Cache Components   | Keep the default (on)                                                       | It is the default for new App Router projects; we study it in Phase 1           |
-| `AGENTS.md`        | Keep it if generated, and point `CLAUDE.md` to it                           | It gives agents up-to-date Next.js rules; our project rules stay in `CLAUDE.md` |
-| Node version       | Pin in `.nvmrc` (`24`)                                                      | Same version locally, in Docker, and in CI                                      |
-| Folder structure   | Feature-based, adapted from the `react-feature-structure` skill (see below) | Same rules as the user's React standard, adjusted where Next.js differs         |
-| shadcn location    | `src/shared/ui/atoms`                                                       | Atomic design lives only in `shared/ui`; shadcn primitives are atoms            |
-| Feature public API | `index.ts` (client-safe) + `server.ts` (server-only)                        | A single barrel could pull server code and secrets into the browser bundle      |
+| Topic              | Decision                                                                    | Why                                                                                                            |
+| ------------------ | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Package manager    | ~~npm~~ → **pnpm only** (changed 2026-12-06)                                | npm 11 read the user `min-release-age=1440` as days; pnpm has a 1-day release age and strict builds by default |
+| `src/` directory   | Yes                                                                         | Separates app code from config files; fits the `features/` structure                                           |
+| Linter             | ESLint (explicit `--eslint`)                                                | It is no longer the default; it is the most common in job offers                                               |
+| React Compiler     | Off                                                                         | Learn manual memoization concepts first; enable later if needed                                                |
+| Cache Components   | Keep the default (on)                                                       | It is the default for new App Router projects; we study it in Phase 1                                          |
+| `AGENTS.md`        | Keep it if generated, and point `CLAUDE.md` to it                           | It gives agents up-to-date Next.js rules; our project rules stay in `CLAUDE.md`                                |
+| Node version       | Pin in `.nvmrc` (`24`)                                                      | Same version locally, in Docker, and in CI                                                                     |
+| Folder structure   | Feature-based, adapted from the `react-feature-structure` skill (see below) | Same rules as the user's React standard, adjusted where Next.js differs                                        |
+| shadcn location    | `src/shared/ui/atoms`                                                       | Atomic design lives only in `shared/ui`; shadcn primitives are atoms                                           |
+| Feature public API | `index.ts` (client-safe) + `server.ts` (server-only)                        | A single barrel could pull server code and secrets into the browser bundle                                     |
 
 **Structure adapted from `react-feature-structure` (React + Vite → Next.js):**
 

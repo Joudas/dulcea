@@ -9,28 +9,28 @@ Implementation documents: [`docs/implement/`](docs/implement/).
 ## Requirements
 
 - Node.js 24 (see `.nvmrc`)
-- npm
+- pnpm 12 (the only allowed package manager)
 
 ## Getting started
 
 ```bash
-npm install
+pnpm install
 cp .env.example .env.local
-npm run dev
+pnpm dev
 ```
 
 Open http://localhost:3000.
 
 ## Scripts
 
-| Script              | What it does                            |
-| ------------------- | --------------------------------------- |
-| `npm run dev`       | Start the development server            |
-| `npm run build`     | Build for production                    |
-| `npm run start`     | Serve the production build              |
-| `npm run lint`      | Run ESLint (includes import boundaries) |
-| `npm run format`    | Format all files with Prettier          |
-| `npm run typecheck` | Generate route types and run `tsc`      |
+| Script           | What it does                            |
+| ---------------- | --------------------------------------- |
+| `pnpm dev`       | Start the development server            |
+| `pnpm build`     | Build for production                    |
+| `pnpm start`     | Serve the production build              |
+| `pnpm lint`      | Run ESLint (includes import boundaries) |
+| `pnpm format`    | Format all files with Prettier          |
+| `pnpm typecheck` | Generate route types and run `tsc`      |
 
 ## Structure
 

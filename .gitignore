@@ -43,3 +43,9 @@ next-env.d.ts
 
 # local notes
 .docs/
+
+# Only pnpm is allowed (see CLAUDE.md)
+package-lock.json
+yarn.lock
+bun.lock
+bun.lockb
