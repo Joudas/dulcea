@@ -126,10 +126,44 @@
   }
   html {
     @apply font-sans;
+    scroll-padding-top: 8rem;
+  }
+  /* From lg there is no category bar under the header to clear. */
+  @media (width >= 64rem) {
+    html {
+      scroll-padding-top: 5.5rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  a,
+  button {
+    touch-action: manipulation;
   }
   h1,
   h2,
   h3 {
     @apply font-heading;
+  }
+}
+
+/* Awning: stripes slide in once on load; disabled for reduced motion. */
+@keyframes awning-drop {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .awning-enter {
+    animation: awning-drop 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }

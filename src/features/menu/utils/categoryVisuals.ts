@@ -16,7 +16,7 @@ export type CategoryVisual = {
 const visuals: Record<string, CategoryVisual> = {
   obleas: {
     icon: Cookie,
-    tileClassName: "bg-accent/30 text-accent-foreground",
+    tileClassName: "bg-accent/30 text-foreground/70",
   },
   "fresas-con-crema": {
     icon: Cherry,

@@ -122,3 +122,10 @@ Line ranges refer to the commit where 04 is merged.
 - Hydration and why reading `localStorage` during the server render breaks it.
 - Derived state: store the minimum (IDs), compute the rest.
 - Never trust data from the browser (`localStorage` included).
+
+## Implementation decisions
+
+- `MenuProvider` is mounted from the root layout (`getMenu()` there, passed to `AppProviders`), not from
+  `MenuPage`, because the cart sheet renders in the header.
+- `menu` does not import `cart` (that would be a circular feature dependency). `MenuProvider` takes an
+  `onAddItem` prop and `AppProviders` connects it to `addItem` and the toast.

@@ -45,3 +45,20 @@ export type Product = {
 export type MenuCategory = Category & { products: Product[] };
 
 export type Menu = { categories: MenuCategory[] };
+
+/** Options chosen for one option group. */
+export type Selection = { groupId: string; optionIds: string[] };
+
+/** A product configured by the customer. It never carries a price: prices are recomputed from the menu. */
+export type ConfiguredItem = {
+  productId: string;
+  selections: Selection[];
+  quantity: number;
+};
+
+export type SelectionError =
+  | { code: "missing-required"; groupId: string }
+  | { code: "too-many"; groupId: string }
+  | { code: "unavailable-option"; groupId: string; optionId: string }
+  | { code: "unknown-option"; groupId: string; optionId: string }
+  | { code: "unknown-group"; groupId: string };

@@ -12,6 +12,7 @@ export function SiteHeader({ actions }: SiteHeaderProps) {
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4">
         <Link
           href="/"
+          translate="no"
           className="font-heading text-2xl font-semibold tracking-tight text-primary"
         >
           Dulce Antojo

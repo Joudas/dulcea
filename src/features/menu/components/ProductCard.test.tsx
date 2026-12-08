@@ -68,6 +68,16 @@ describe("ProductCard", () => {
     );
   });
 
+  it("exposes the product name as a level-3 heading", () => {
+    render(
+      <ProductCard product={baseProduct} categorySlug="fresas-con-crema" />,
+    );
+
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Fresas clásicas" }),
+    ).toBeInTheDocument();
+  });
+
   it("shows 'Agotado' and aria-disabled when the product is not available", () => {
     render(
       <ProductCard
@@ -88,5 +98,32 @@ describe("ProductCard", () => {
 
     expect(screen.getByRole("group")).not.toHaveAttribute("aria-disabled");
     expect(screen.queryByText("Agotado")).not.toBeInTheDocument();
+  });
+
+  it("exposes a single control and a decorative add cue when available", () => {
+    const { container } = render(
+      <ProductCard product={baseProduct} categorySlug="fresas-con-crema" />,
+    );
+
+    expect(screen.getAllByRole("button")).toHaveLength(1);
+    expect(
+      screen.getByRole("button", { name: "Fresas clásicas" }),
+    ).toBeInTheDocument();
+    expect(container.querySelector('[data-slot="add-cue"]')).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+  });
+
+  it("has no control nor add cue when sold out", () => {
+    const { container } = render(
+      <ProductCard
+        product={{ ...baseProduct, isAvailable: false }}
+        categorySlug="fresas-con-crema"
+      />,
+    );
+
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(container.querySelector('[data-slot="add-cue"]')).toBeNull();
   });
 });
